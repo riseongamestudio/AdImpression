@@ -1,4 +1,4 @@
-namespace RiseOn.AdImpression {
+﻿namespace RiseOn.AdImpression {
     public readonly struct AdImpression {
         public readonly string Source;
         public readonly string UnitId;

@@ -11,7 +11,7 @@ Một lần hiển thị quảng cáo có doanh thu, gom về dạng chung cho m
 
 | Trường | Ý nghĩa |
 |---|---|
-| `Mediation` | Nền tảng mediation chạy đấu giá: `Mediation.ApplovinMax`, `Mediation.GoogleAdMob`, ... |
+| `Mediation` | Nền tảng mediation chạy đấu giá: `Mediation.AppLovinMax`, `Mediation.GoogleAdMob`, ... |
 | `Source` | Mạng thật sự trả ad (monetization network). MAX: tên mạng; AdMob: tên nguồn quảng cáo; NativeAdMob: tên class adapter mediation |
 | `UnitId` | Ad unit (MAX, NativeAdMob) hoặc ad source id (AdMob) |
 | `Format` | Loại ad |
@@ -30,7 +30,7 @@ var impression = new AdImpression(
 ## Mediation
 
 Cùng danh sách giá trị với `MediationNetwork` của AppsFlyer: `GoogleAdMob`,
-`IronSource`, `ApplovinMax`, `Fyber`, `Appodeal`, `Admost`, `Topon`, `Tradplus`,
+`IronSource`, `AppLovinMax`, `Fyber`, `Appodeal`, `Admost`, `Topon`, `Tradplus`,
 `Yandex`, `ChartBoost`, `Unity`, `ToponPte`, `Custom`, `DirectMonetization`.
 
 ## Lưu ý

@@ -11,12 +11,13 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [
+        "ODIN_INSPECTOR",
         "ADIMPRESSION_SUPPORT_ADMOB"
     ],
     "versionDefines": [
         {
             "name": "com.google.ads.mobile",
-            "expression": "",
+            "expression": "9.1.0",
             "define": "ADIMPRESSION_SUPPORT_ADMOB"
         }
     ],

@@ -12,12 +12,13 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [
+        "ODIN_INSPECTOR",
         "ADIMPRESSION_SUPPORT_APPSFLYER"
     ],
     "versionDefines": [
         {
             "name": "appsflyer-unity-plugin",
-            "expression": "",
+            "expression": "6.15.1",
             "define": "ADIMPRESSION_SUPPORT_APPSFLYER"
         }
     ],

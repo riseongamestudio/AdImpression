@@ -10,19 +10,25 @@ dịch vụ đo lường cần (đầu ra).
 
 Mỗi adapter là một assembly riêng. Asmdef của nó dùng `versionDefines` để sinh
 symbol khi project có package tương ứng, và `defineConstraints` để chỉ biên dịch
-khi có symbol đó. Project thiếu SDK thì adapter không được biên dịch và không
-báo lỗi.
+khi có symbol đó và `ODIN_INSPECTOR`. Project thiếu SDK hoặc SDK dưới mức tối
+thiểu thì adapter không được biên dịch; core vẫn dùng được. Caller cần adapter
+phải cài đúng package và version tối thiểu trước khi gọi extension hoặc class
+`*Utils`; thiếu type/extension thì kiểm SDK và symbol theo bảng dưới.
+Pack yêu cầu Unity 6000.3 trở lên và Odin Inspector, kể cả khi chỉ dùng core.
 
 | Adapter | Chiều | Bật khi có package | Symbol | Hàm |
 |---|---|---|---|---|
 | `RiseOn.AdImpression.AdMax` | MAX → AdImpression | `com.applovin.mediation.ads` | `ADIMPRESSION_SUPPORT_ADMAX` | `adInfo.ToImpression()` với `MaxSdkBase.AdInfo` |
-| `RiseOn.AdImpression.AdMob` | AdMob → AdImpression | `com.google.ads.mobile` | `ADIMPRESSION_SUPPORT_ADMOB` | `adValue.ToImpression(ad)` với `ad` là `AppOpenAd`, `BannerView`, `InterstitialAd`, `RewardedAd`, `RewardedInterstitialAd`, `NativeOverlayAd` |
+| `RiseOn.AdImpression.AdMob` | AdMob → AdImpression | `com.google.ads.mobile` ≥ 9.1.0 | `ADIMPRESSION_SUPPORT_ADMOB` | `adValue.ToImpression(ad)` với `ad` là `AppOpenAd`, `BannerView`, `InterstitialAd`, `RewardedAd`, `RewardedInterstitialAd`, `NativeOverlayAd` |
 | `RiseOn.AdImpression.NativeAdMob` | NativeAdMob → AdImpression | `com.riseon.nativeadmob` | `ADIMPRESSION_SUPPORT_NATIVEADMOB` | `adInfo.ToImpression()` với `RiseOn.NativeAdMob.AdInfo` |
-| `RiseOn.AdImpression.AppsFlyer` | AdImpression → AppsFlyer | `appsflyer-unity-plugin` | `ADIMPRESSION_SUPPORT_APPSFLYER` | `impression.ToAdRevenueData()`, `mediation.ToAppsFlyerMediation()` |
+| `RiseOn.AdImpression.AppsFlyer` | AdImpression → AppsFlyer | `appsflyer-unity-plugin` ≥ 6.15.1 | `ADIMPRESSION_SUPPORT_APPSFLYER` | `impression.ToAdRevenueData()` |
 
 Unity chỉ nhận ra SDK cài qua UPM. SDK import bằng `.unitypackage`, hoặc AppsFlyer
 bản OpenUPM (`com.appsflyer.unity`, khác tên package), thì thêm tay symbol tương
 ứng vào *Player Settings → Scripting Define Symbols* để bật adapter.
+Người cài theo cách này phải tự kiểm cùng minimum: GMA ≥ 9.1.0, AppsFlyer
+≥ 6.15.1; symbol thủ công bỏ qua kiểm version của UPM. `NativeOverlayAd` cần
+bản phân phối GMA từ 9.1.0; `AFAdRevenueData` và `MediationNetwork` cần AppsFlyer 6.15.1.
 
 ## Ví dụ: gửi doanh thu MAX lên AppsFlyer
 
@@ -52,8 +58,12 @@ Chưa có adapter riêng. Event chuẩn `ad_impression` ánh xạ thẳng từ c
 
 ## Lưu ý
 
-- Adapter AppsFlyer gặp giá trị `Mediation` chưa có ánh xạ thì log lỗi và gửi
-  `MediationNetwork.Custom`, không làm mất event.
+- Caller truyền `Mediation` không hợp lệ sẽ nhận `ArgumentOutOfRangeException`
+  từ `ToAdRevenueData()`, trước khi gọi SDK. Chỉ `Mediation.Custom` được chọn
+  chủ ý mới ánh xạ sang `MediationNetwork.Custom`.
+- Caller dùng extension giữ nguyên cú pháp. Caller gọi static dùng
+  `AdMaxUtils`, `AdMobUtils`, `NativeAdMobUtils` hoặc `AppsFlyerUtils` trong
+  namespace tương ứng; xem hướng nâng cấp trong [CHANGELOG](../../CHANGELOG.md#unreleased).
 - Bên trong namespace của một adapter, tên đoạn cuối che mất type cùng tên của
   SDK: trong `RiseOn.AdImpression.AppsFlyer`, chữ `AppsFlyer` là namespace đó,
   nên gọi class của SDK phải viết đủ `AppsFlyerSDK.AppsFlyer`.

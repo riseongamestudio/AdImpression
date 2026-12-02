@@ -1,8 +1,8 @@
-namespace RiseOn.AdImpression {
+﻿namespace RiseOn.AdImpression {
     public enum Mediation {
         GoogleAdMob
       , IronSource
-      , ApplovinMax
+      , AppLovinMax
       , Fyber
       , Appodeal
       , Admost

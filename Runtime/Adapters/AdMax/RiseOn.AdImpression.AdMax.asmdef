@@ -12,6 +12,7 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [
+        "ODIN_INSPECTOR",
         "ADIMPRESSION_SUPPORT_ADMAX"
     ],
     "versionDefines": [

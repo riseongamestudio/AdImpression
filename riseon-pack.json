@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "repository": "riseongamestudio/AdImpression",
+  "packages": [
+    {
+      "name": "com.riseon.adimpression",
+      "path": ".",
+      "namespace": "RiseOn.AdImpression"
+    }
+  ]
+}

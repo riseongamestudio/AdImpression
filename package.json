@@ -6,5 +6,10 @@
   "documentationUrl": "https://github.com/riseongamestudio/AdImpression/blob/v1.0.3/README.md",
   "author": {
     "name": "RiseOn"
+  },
+  "unity": "6000.3",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/riseongamestudio/AdImpression.git"
   }
 }

@@ -21,14 +21,15 @@ Package `com.riseon.adimpression`, namespace `RiseOn.AdImpression`.
 
 | Phụ thuộc | Cách có | Dùng cho |
 |---|---|---|
-| Unity 6000.3 | | Bản đang dùng để phát triển |
+| Unity 6000.3 trở lên | Unity Hub | Developer dùng phiên bản Unity tối thiểu của pack |
+| Odin Inspector | Developer cài bản có giấy phép từ Sirenix | Mọi assembly của pack yêu cầu Odin; Requirements báo lỗi khi thiếu |
 | AppLovin MAX (`com.applovin.mediation.ads`) | Tuỳ chọn | Adapter `AdMax` |
-| Google Mobile Ads (`com.google.ads.mobile`) | Tuỳ chọn | Adapter `AdMob` |
+| Google Mobile Ads ≥ 9.1.0 (`com.google.ads.mobile`) | Tuỳ chọn | Adapter `AdMob` |
 | NativeAdMob (`com.riseon.nativeadmob`) | Tuỳ chọn | Adapter `NativeAdMob` |
-| AppsFlyer (`appsflyer-unity-plugin`) | Tuỳ chọn | Adapter `AppsFlyer` |
+| AppsFlyer ≥ 6.15.1 (`appsflyer-unity-plugin`) | Tuỳ chọn | Adapter `AppsFlyer` |
 
-Phần core không phụ thuộc gì. Mỗi adapter chỉ được biên dịch khi project có SDK
-tương ứng; SDK cài không qua UPM thì thêm define tay, xem
+Phần core không phụ thuộc SDK quảng cáo; developer vẫn cần Odin Inspector.
+Mỗi adapter chỉ được biên dịch khi project có SDK đạt minimum tương ứng; SDK cài không qua UPM thì thêm define tay, xem
 [Adapter](Runtime/Adapters/README.md#tự-bật-theo-sdk).
 
 ## Cài đặt
@@ -36,6 +37,7 @@ tương ứng; SDK cài không qua UPM thì thêm define tay, xem
 **Registry RiseOn** (khuyên dùng): thêm registry RiseOn với scope `com.riseon` vào
 `Packages/manifest.json`, rồi thêm package:
 
+<!-- riseon:self-install -->
 ```json
 {
   "scopedRegistries": [
@@ -50,12 +52,26 @@ tương ứng; SDK cài không qua UPM thì thêm define tay, xem
   }
 }
 ```
+<!-- /riseon:self-install -->
 
 **Git URL**: *Package Manager → + → Add package from git URL*:
 
 ```
-https://github.com/riseongamestudio/AdImpression.git#v1.0.3
+https://github.com/riseongamestudio/AdImpression.git
 ```
+
+**Thư mục local**: developer thêm package trong `Packages/manifest.json`:
+
+```json
+{
+  "dependencies": {
+    "com.riseon.adimpression": "file:D:/path/to/AdImpression"
+  }
+}
+```
+
+Developer giữ cấu hình registry cho dependency khi cài từ thư mục local.
+Người nâng cấp đọc thay đổi API trong [CHANGELOG.md](CHANGELOG.md).
 
 ## Tổng quan
 
@@ -70,8 +86,8 @@ callback doanh thu của SDK ──► adapter đầu vào ──► AdImpressio
 | `RiseOn.AdImpression.AdMax`, `.AdMob`, `.NativeAdMob` | Adapter đầu vào: dữ liệu doanh thu của SDK → `AdImpression` |
 | `RiseOn.AdImpression.AppsFlyer` | Adapter đầu ra: `AdImpression` → `AFAdRevenueData` của AppsFlyer |
 
-Adapter chỉ được biên dịch khi project có SDK tương ứng, nên cài pack vào project
-thiếu SDK nào cũng không lỗi.
+Khi đã cài Odin, developer vẫn compile được core nếu project thiếu SDK quảng cáo;
+adapter tương ứng chỉ được biên dịch khi SDK đạt minimum đã nêu.
 
 ## Hướng dẫn nhanh
 
