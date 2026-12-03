@@ -11,12 +11,13 @@ namespace RiseOn.AdImpression.AdMob {
             public readonly string Format;
 
             public AdInfo(
-                string format
+                string unitId
+              , string format
               , ResponseInfo responseInfo) {
                 var adapterInfo = responseInfo.GetLoadedAdapterResponseInfo();
 
                 Source = adapterInfo.AdSourceName;
-                UnitId = adapterInfo.AdSourceId;
+                UnitId = unitId;
                 Format = format;
             }
         }
@@ -30,27 +31,36 @@ namespace RiseOn.AdImpression.AdMob {
           , currency: adValue.CurrencyCode);
 
         public static AdImpression ToImpression(this AdValue adValue, AppOpenAd ad) => adValue.ToImpression(new AdInfo(
-            "APP_OPEN"
+            ad.GetAdUnitID()
+          , "APP_OPEN"
           , ad.GetResponseInfo()));
 
         public static AdImpression ToImpression(this AdValue adValue, BannerView ad) => adValue.ToImpression(new AdInfo(
-            "BANNER"
+            ad.GetAdUnitID()
+          , "BANNER"
           , ad.GetResponseInfo()));
 
         public static AdImpression ToImpression(this AdValue adValue, InterstitialAd ad) => adValue.ToImpression(new AdInfo(
-            "INTERSTITIAL"
+            ad.GetAdUnitID()
+          , "INTERSTITIAL"
           , ad.GetResponseInfo()));
 
         public static AdImpression ToImpression(this AdValue adValue, RewardedAd ad) => adValue.ToImpression(new AdInfo(
-            "REWARDED"
+            ad.GetAdUnitID()
+          , "REWARDED"
           , ad.GetResponseInfo()));
 
         public static AdImpression ToImpression(this AdValue adValue, RewardedInterstitialAd ad) => adValue.ToImpression(new AdInfo(
-            "REWARDED_INTERSTITIAL"
+            ad.GetAdUnitID()
+          , "REWARDED_INTERSTITIAL"
           , ad.GetResponseInfo()));
 
-        public static AdImpression ToImpression(this AdValue adValue, NativeOverlayAd ad) => adValue.ToImpression(new AdInfo(
-            "NATIVE_OVERLAY"
+        public static AdImpression ToImpression(
+            this AdValue adValue
+          , NativeOverlayAd ad
+          , string unitId) => adValue.ToImpression(new AdInfo(
+            unitId
+          , "NATIVE_OVERLAY"
           , ad.GetResponseInfo()));
     }
 }

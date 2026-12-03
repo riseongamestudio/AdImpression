@@ -13,7 +13,7 @@ Một lần hiển thị quảng cáo có doanh thu, gom về dạng chung cho m
 |---|---|
 | `Mediation` | Nền tảng mediation chạy đấu giá: `Mediation.AppLovinMax`, `Mediation.GoogleAdMob`, ... |
 | `Source` | Mạng thật sự trả ad (monetization network). MAX: tên mạng; AdMob: tên nguồn quảng cáo; NativeAdMob: tên class adapter mediation |
-| `UnitId` | Ad unit (MAX, NativeAdMob) hoặc ad source id (AdMob) |
+| `UnitId` | ID ad unit; caller NativeOverlayAd truyền ID đã dùng khi `Load()` vào adapter |
 | `Format` | Loại ad |
 | `Value` | Doanh thu của lần hiển thị, đã đổi về đơn vị tiền |
 | `Currency` | Mã tiền tệ ISO 4217 |

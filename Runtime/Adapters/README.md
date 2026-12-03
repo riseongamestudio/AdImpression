@@ -19,7 +19,7 @@ Pack yêu cầu Unity 6000.3 trở lên và Odin Inspector, kể cả khi chỉ 
 | Adapter | Chiều | Bật khi có package | Symbol | Hàm |
 |---|---|---|---|---|
 | `RiseOn.AdImpression.AdMax` | MAX → AdImpression | `com.applovin.mediation.ads` | `ADIMPRESSION_SUPPORT_ADMAX` | `adInfo.ToImpression()` với `MaxSdkBase.AdInfo` |
-| `RiseOn.AdImpression.AdMob` | AdMob → AdImpression | `com.google.ads.mobile` ≥ 9.1.0 | `ADIMPRESSION_SUPPORT_ADMOB` | `adValue.ToImpression(ad)` với `ad` là `AppOpenAd`, `BannerView`, `InterstitialAd`, `RewardedAd`, `RewardedInterstitialAd`, `NativeOverlayAd` |
+| `RiseOn.AdImpression.AdMob` | AdMob → AdImpression | `com.google.ads.mobile` ≥ 9.1.0 | `ADIMPRESSION_SUPPORT_ADMOB` | `adValue.ToImpression(ad)` với `ad` là `AppOpenAd`, `BannerView`, `InterstitialAd`, `RewardedAd`, `RewardedInterstitialAd`; `adValue.ToImpression(ad, unitId)` với `NativeOverlayAd` |
 | `RiseOn.AdImpression.NativeAdMob` | NativeAdMob → AdImpression | `com.riseon.nativeadmob` | `ADIMPRESSION_SUPPORT_NATIVEADMOB` | `adInfo.ToImpression()` với `RiseOn.NativeAdMob.AdInfo` |
 | `RiseOn.AdImpression.AppsFlyer` | AdImpression → AppsFlyer | `appsflyer-unity-plugin` ≥ 6.15.1 | `ADIMPRESSION_SUPPORT_APPSFLYER` | `impression.ToAdRevenueData()` |
 
@@ -49,6 +49,20 @@ MaxSdkCallbacks.Interstitial.OnAdRevenuePaidEvent += (adUnitId, adInfo) => {
 };
 ```
 
+## AdMob
+
+Caller dùng AppOpenAd, BannerView, InterstitialAd, RewardedAd hoặc
+RewardedInterstitialAd truyền đúng ad vào `adValue.ToImpression(ad)` để nhận
+`UnitId` từ `ad.GetAdUnitID()` và `Source` từ tên nguồn quảng cáo. Caller
+gửi doanh thu dùng `UnitId` cho `AdRevenueScheme.AD_UNIT` (AppsFlyer) hoặc
+`ad_unit_name` (Firebase).
+
+Caller dùng NativeOverlayAd truyền đúng ID đã dùng khi `NativeOverlayAd.Load()`
+vào `adValue.ToImpression(ad, unitId)` để nhận `UnitId` của ad unit đó.
+Caller phải giữ ID theo từng ad và dùng lại trong callback `OnAdPaid`, vì SDK
+GMA không cung cấp `GetAdUnitID()` cho loại này. Consumer gửi doanh thu dùng
+`UnitId` cho `AD_UNIT`/`ad_unit_name` như các loại AdMob khác.
+
 ## Firebase
 
 Chưa có adapter riêng. Event chuẩn `ad_impression` ánh xạ thẳng từ các trường:
@@ -61,7 +75,7 @@ Chưa có adapter riêng. Event chuẩn `ad_impression` ánh xạ thẳng từ c
 - Caller truyền `Mediation` không hợp lệ sẽ nhận `ArgumentOutOfRangeException`
   từ `ToAdRevenueData()`, trước khi gọi SDK. Chỉ `Mediation.Custom` được chọn
   chủ ý mới ánh xạ sang `MediationNetwork.Custom`.
-- Caller dùng extension giữ nguyên cú pháp. Caller gọi static dùng
+- Caller gọi static dùng
   `AdMaxUtils`, `AdMobUtils`, `NativeAdMobUtils` hoặc `AppsFlyerUtils` trong
   namespace tương ứng; xem hướng nâng cấp trong [CHANGELOG](../../CHANGELOG.md#unreleased).
 - Bên trong namespace của một adapter, tên đoạn cuối che mất type cùng tên của

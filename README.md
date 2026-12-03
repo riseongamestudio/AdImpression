@@ -111,7 +111,9 @@ MaxSdkCallbacks.Interstitial.OnAdRevenuePaidEvent += (adUnitId, adInfo) => {
 };
 ```
 
-AdMob làm tương tự với `adValue.ToImpression(ad)` trong `OnAdPaid`. SDK cài không
+Caller AdMob dùng `adValue.ToImpression(ad)` trong `OnAdPaid`; riêng
+`NativeOverlayAd` dùng `adValue.ToImpression(ad, unitId)` với ID đã dùng khi
+`Load()`. Xem [hướng dẫn AdMob](Runtime/Adapters/README.md#admob). SDK cài không
 qua UPM (vd. `.unitypackage`) thì phải thêm tay define symbol để bật adapter:
 xem [Adapter](Runtime/Adapters/README.md#tự-bật-theo-sdk).
 

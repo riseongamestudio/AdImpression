@@ -6,6 +6,25 @@ Mọi thay đổi đáng kể của `com.riseon.adimpression` được ghi ở �
 
 ## [Unreleased]
 
+### Sửa
+
+- Caller AdMob nhận đúng ID ad unit trong `UnitId` ở cả sáu loại ad, kể cả
+  khi nhiều unit dùng chung nguồn quảng cáo. Năm loại có getter đọc
+  `ad.GetAdUnitID()`; NativeOverlayAd nhận ID caller truyền vào adapter.
+  Consumer dùng `UnitId` cho `AD_UNIT`/`ad_unit_name`; tên nguồn, format,
+  mediation, currency và phép đổi doanh thu từ micros sang đơn vị tiền giữ nguyên.
+
+### Nâng cấp API (major)
+
+- Caller NativeOverlayAd đổi `adValue.ToImpression(ad)` thành
+  `adValue.ToImpression(ad, unitId)`, với `unitId` là đúng ID đã dùng khi
+  `NativeOverlayAd.Load()`. Caller giữ ID theo từng ad và dùng lại trong
+  callback `OnAdPaid`. Caller gọi static thêm tham số thứ ba tương ứng:
+  `AdMobUtils.ToImpression(adValue, ad, unitId)`. Chữ ký hai tham số cho
+  NativeOverlayAd được bỏ; pack không cung cấp shim.
+- Caller của năm loại AdMob còn lại giữ nguyên lời gọi. Consumer cần ID nguồn
+  quảng cáo đọc `AdSourceId` từ SDK GMA; `UnitId` chứa ID ad unit.
+
 ## [2.0.0] - 2026-12-03
 
 - Developer cài pack theo README với yêu cầu Odin, minimum SDK và ba cách cài registry/Git/local; ví dụ registry được cập nhật cùng version phát hành.
