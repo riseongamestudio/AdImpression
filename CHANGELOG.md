@@ -6,6 +6,8 @@ Mọi thay đổi đáng kể của `com.riseon.adimpression` được ghi ở �
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-03
+
 ### Sửa
 
 - Caller AdMob nhận đúng ID ad unit trong `UnitId` ở cả sáu loại ad, kể cả
