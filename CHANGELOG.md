@@ -6,6 +6,11 @@ Mọi thay đổi đáng kể của `com.riseon.adimpression` được ghi ở �
 
 ## [Unreleased]
 
+### Sửa
+
+- Caller gọi static mở liên kết trong README adapter tới CHANGELOG 2.0.0 để xem
+  hướng nâng cấp từ `*Adapter` sang `*Utils` và bỏ `ToAppsFlyerMediation()`.
+
 ## [3.0.0] - 2026-12-03
 
 ### Sửa

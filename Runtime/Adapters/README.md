@@ -77,7 +77,7 @@ Chưa có adapter riêng. Event chuẩn `ad_impression` ánh xạ thẳng từ c
   chủ ý mới ánh xạ sang `MediationNetwork.Custom`.
 - Caller gọi static dùng
   `AdMaxUtils`, `AdMobUtils`, `NativeAdMobUtils` hoặc `AppsFlyerUtils` trong
-  namespace tương ứng; xem hướng nâng cấp trong [CHANGELOG](../../CHANGELOG.md#unreleased).
+  namespace tương ứng; xem hướng nâng cấp trong [CHANGELOG 2.0.0](../../CHANGELOG.md#200---2026-12-03).
 - Bên trong namespace của một adapter, tên đoạn cuối che mất type cùng tên của
   SDK: trong `RiseOn.AdImpression.AppsFlyer`, chữ `AppsFlyer` là namespace đó,
   nên gọi class của SDK phải viết đủ `AppsFlyerSDK.AppsFlyer`.
