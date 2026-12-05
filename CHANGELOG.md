@@ -6,6 +6,8 @@ Mọi thay đổi đáng kể của `com.riseon.adimpression` được ghi ở �
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-05
+
 ### Sửa
 
 - Caller gọi static mở liên kết trong README adapter tới CHANGELOG 2.0.0 để xem
