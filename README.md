@@ -48,7 +48,7 @@ Mỗi adapter chỉ được biên dịch khi project có SDK đạt minimum tư
     }
   ],
   "dependencies": {
-    "com.riseon.adimpression": "3.0.1"
+    "com.riseon.adimpression": "3.0.2"
   }
 }
 ```
