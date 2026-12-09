@@ -6,9 +6,13 @@ Mọi thay đổi đáng kể của `com.riseon.adimpression` được ghi ở �
 
 ## [Unreleased]
 
+## [3.0.3] - 2026-12-09
+
+- Dev đọc heading lịch sử của bản đã phát hành không còn nhãn đề xuất.
+
 ## [3.0.2] - 2026-12-07
 
-### 3.0.2 (đề xuất)
+### 3.0.2
 
 - Người bảo trì giữ `.meta` của tooling ngoài Git theo PackageTemplate; metadata của asset trong package vẫn được theo dõi.
 
